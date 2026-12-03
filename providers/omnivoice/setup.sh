@@ -16,7 +16,7 @@ if [ -n "$ROOT" ]; then
 else
     VENV="$DIR/venv"
 fi
-"$UV" venv --python 3.12 "$VENV"
+"$UV" venv --allow-existing --python 3.12 "$VENV"
 export UV_HTTP_TIMEOUT=600
 "$UV" pip install --python "$VENV/bin/python" \
     --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple \

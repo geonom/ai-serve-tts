@@ -18,7 +18,7 @@ if ! command -v "$UV" >/dev/null 2>&1; then
 fi
 
 echo "=== Creating $VENV (Python 3.11) ==="
-"$UV" venv --python 3.11 "$VENV"
+"$UV" venv --allow-existing --python 3.11 "$VENV"
 
 echo "=== Installing chatterbox-tts ==="
 # setuptools<80 for pkg_resources: chatterbox's watermarker dep (resemble-perth)

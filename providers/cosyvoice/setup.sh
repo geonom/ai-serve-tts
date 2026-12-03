@@ -33,7 +33,7 @@ else
 fi
 
 echo "=== Creating $VENV (Python 3.10) ==="
-"$UV" venv --python 3.10 "$VENV"
+"$UV" venv --allow-existing --python 3.10 "$VENV"
 # pkg_resources (setuptools<81) -- several CosyVoice / matcha deps still import it,
 # and a bare `uv venv` ships no setuptools.
 "$UV" pip install --python "$VENV/bin/python" "setuptools<80" pip

@@ -10,7 +10,7 @@ if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
     fi
 fi
 UV="${UV:-uv}"
-"$UV" venv -q --python 3.12 "$DIR/venv"
+"$UV" venv -q --allow-existing --python 3.12 "$DIR/venv"
 "$UV" pip install -q --python "$DIR/venv/bin/python" mlx-audio soundfile numpy
 if [ "${1:-}" = "--download" ]; then
     "$DIR/venv/bin/python" -c "from huggingface_hub import snapshot_download as s; s('${CHATTERBOX_MLX_MODEL:-mlx-community/chatterbox-multilingual-v3}')"

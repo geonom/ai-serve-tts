@@ -26,7 +26,7 @@ fi
 export UV_HTTP_TIMEOUT="${UV_HTTP_TIMEOUT:-600}"
 
 echo "=== Creating $VENV (Python 3.12) ==="
-"$UV" venv --python 3.12 "$VENV"
+"$UV" venv --allow-existing --python 3.12 "$VENV"
 
 echo "=== Installing torch 2.9 (cu128) ==="
 "$UV" pip install --python "$PY" "torch==2.9.*" "torchaudio==2.9.*" \
