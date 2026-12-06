@@ -21,6 +21,12 @@ the Playground page that needs it, with the setup offer (`./ai-serve setup --off
 ```
 
 
-**Status:** all five engines run on the developer's Linux machine with NVIDIA; Chatterbox through MLX
-(`chatterbox-mlx`) ran on an Apple Silicon Mac (~3 s for 5 s of speech). Not tried: the PyTorch engines on a Mac or
-without a GPU. OmniVoice's weights are for non-commercial use only.
+## Status
+
+- **Linux (NVIDIA):** all five engines run on the developer's machine; Chatterbox from a fresh clone through the setup
+  offer, without a Hugging Face token: first call ~43 s with loading, then ~2 s.
+- **Mac (Apple Silicon, M5 Pro 24 GB):** Chatterbox through MLX (`chatterbox-mlx`, offered there instead of the
+  PyTorch one): ~3 s for 5 s of speech, first load ~30 s; from a fresh copy 23 s with loading, then 1 s.
+- **Not tried:** the PyTorch engines on a Mac, any engine without a GPU.
+
+OmniVoice's weights are for non-commercial use only.
