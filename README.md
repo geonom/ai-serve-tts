@@ -27,7 +27,10 @@ Made on 2026-12-06 through ai-serve's gateway on a Linux machine with an RTX 309
 
 Chatterbox with the synthetic German voice `synthetic:crisp-professional-female` (designed, never recorded): *"Guten
 Morgen, hier ist Kernweiß! Heute frisch aus dem Ofen: Zitrone-Mohn und Blaubeere."* (68.5 s with loading):
-[tts-chatterbox.mp3](docs/examples/tts-chatterbox.mp3)
+
+https://github.com/user-attachments/assets/651fc35c-8e89-43d4-a753-316531feed2b
+
+(as audio: [tts-chatterbox.mp3](docs/examples/tts-chatterbox.mp3))
 
 ## Status
 
