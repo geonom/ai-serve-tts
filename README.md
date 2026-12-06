@@ -21,6 +21,14 @@ the Playground page that needs it, with the setup offer (`./ai-serve setup --off
 ```
 
 
+## Example
+
+Made on 2026-12-06 through ai-serve's gateway on a Linux machine with an RTX 3090. Kernweiß, a vegan cheesecake bakery, is made up (it is the company in the tasks of ai-serve's benchmark). Times are from request to answer, loading the model included where it wasn't loaded yet.
+
+Chatterbox with the synthetic German voice `synthetic:crisp-professional-female` (designed, never recorded): *"Guten
+Morgen, hier ist Kernweiß! Heute frisch aus dem Ofen: Zitrone-Mohn und Blaubeere."* (68.5 s with loading):
+[tts-chatterbox.mp3](docs/examples/tts-chatterbox.mp3)
+
 ## Status
 
 - **Linux (NVIDIA):** all five engines run on the developer's machine; Chatterbox from a fresh clone through the setup
