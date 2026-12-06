@@ -12,13 +12,15 @@ from tts_serve.domain import ProviderRegistry, supported
 from tts_serve.install import Installer
 
 
-def provider(root: Path, pid: str, requires=None, installed=False):
+def provider(root: Path, pid: str, requires=None, installed=False, stands_in_for=None):
     d = root / pid
     (d / "venv" / "bin").mkdir(parents=True)
     m = {"id": pid, "name": pid.title(), "capability": "tts", "command": ["./venv/bin/python", "worker.py"],
          "gpu": 0, "vram_mb": 1000, "install_mb": 3000}
     if requires:
         m["requires"] = requires
+    if stands_in_for:
+        m["stands_in_for"] = stands_in_for
     (d / "llama-serve.provider.json").write_text(json.dumps(m))
     (d / "setup.sh").write_text("#!/bin/sh\necho ok\n")
     if installed:
@@ -96,3 +98,22 @@ def test_requires_is_checked():
     with pytest.raises(ProviderError):
         ProviderManifest.from_dict({"id": "x", "name": "X", "capability": "tts", "command": ["./run"], "gpu": 0,
                                     "vram_mb": 1, "requires": ["quantum"]}, Path("/tmp"))
+
+
+def test_an_engine_another_stands_in_for_is_not_offered_unless_already_set_up(tmp_path):
+    """On a Mac chatterbox-mlx stands in for chatterbox: only the MLX one is offered there."""
+    provider(tmp_path, "chatterbox")
+    provider(tmp_path, "chatterbox-mlx", requires=["darwin-arm64"], stands_in_for=["chatterbox"])
+    mac = [i["id"] for i in make(tmp_path, [], system="Darwin", machine="arm64").items()]
+    assert "chatterbox-mlx" in mac and "chatterbox" not in mac
+    linux = [i["id"] for i in make(tmp_path, [], cuda=True).items()]
+    assert "chatterbox" in linux and "chatterbox-mlx" not in linux
+    with pytest.raises(LookupError):
+        make(tmp_path, [], system="Darwin", machine="arm64").start("chatterbox")
+
+
+def test_an_engine_already_set_up_stays_listed_beside_its_stand_in(tmp_path):
+    provider(tmp_path, "chatterbox", installed=True)
+    provider(tmp_path, "chatterbox-mlx", requires=["darwin-arm64"], stands_in_for=["chatterbox"])
+    mac = [i["id"] for i in make(tmp_path, [], system="Darwin", machine="arm64").items()]
+    assert "chatterbox" in mac and "chatterbox-mlx" in mac

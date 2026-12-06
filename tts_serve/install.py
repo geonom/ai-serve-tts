@@ -25,8 +25,13 @@ class Installer:
         self._lock = threading.Lock()
 
     def _offered(self) -> List[ProviderManifest]:
+        """What this machine can run -- without an engine another offered one stands in for, unless it's already
+        set up (on a Mac chatterbox-mlx stands in for chatterbox: the PyTorch one would run on MPS too, but the MLX
+        one is the one to take, and offering both had the Mac test pick the 6.5 GB CUDA-made one)."""
         cuda = self.has_cuda()
-        return [m for m in self.registry().providers if supported(m, cuda, self.system, self.machine)]
+        can = [m for m in self.registry().providers if supported(m, cuda, self.system, self.machine)]
+        covered = {a for m in can for a in m.stands_in_for}
+        return [m for m in can if m.id not in covered or m.installed]
 
     def item(self, m: ProviderManifest) -> Dict[str, Any]:
         st = self.state.get(m.id, {})
