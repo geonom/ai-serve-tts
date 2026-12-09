@@ -3,6 +3,9 @@
 # ai-serve-ui's Services tab (Tailscale levels), never here.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
+# netfix/sitecustomize.py: every Python process of this plugin (workers too) connects with a short try per address,
+# so a dead route (e.g. an IPv6 address nothing gets through) can't hang a download -- see that file
+export PYTHONPATH="$PWD/netfix${PYTHONPATH:+:$PYTHONPATH}"
 PORT="${TTS_SERVE_PORT:-8050}"
 if [ ! -x .venv/bin/python ]; then
     uv venv -q --python 3.12 .venv
