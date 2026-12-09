@@ -13,7 +13,7 @@ Set up an engine: `providers/<id>/setup.sh`, or *Downloads* in ai-serve's dashbo
 
 ## Install in ai-serve
 
-From the dashboard (*Compute & models → Plugins → Speech (TTS) → Install*: you see what its setup will do first), from
+From the dashboard (*Apps & Services → Plugins → Speech (TTS) → Install*: you see what its setup will do first), from
 the Playground page that needs it, with the setup offer (`./ai-serve setup --offers tts-chatterbox`), or at the terminal:
 
 ```bash
